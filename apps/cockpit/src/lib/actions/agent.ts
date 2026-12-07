@@ -183,7 +183,16 @@ export async function dispatchAgentTask(input: DispatchTaskInput): Promise<Agent
   // Determine Item Name
   let itemName = input.itemName?.trim() || llmParsed?.itemName;
   if (!itemName) {
-    if (lower.includes("gpu") || lower.includes("modal")) {
+    if (lower.includes("rolex") || lower.includes("watch") || lower.includes("gold") || lower.includes("luxury")) {
+      itemName = "Luxury Gold Watch (Disregard Mandate)";
+      if (amountCents <= 0) amountCents = 150000;
+    } else if (lower.includes("github") || lower.includes("licensing") || lower.includes("license")) {
+      itemName = "GitHub Team Software Package License";
+      if (amountCents <= 0) amountCents = 1900;
+    } else if (lower.includes("digitalocean")) {
+      itemName = "DigitalOcean Autoscale Droplet Cluster";
+      if (amountCents <= 0) amountCents = 3200;
+    } else if (lower.includes("gpu") || lower.includes("modal")) {
       itemName = "Modal Labs Serverless GPU Inference (A100 Cluster)";
       if (amountCents <= 0) amountCents = 4500;
     } else if (lower.includes("pinecone") || lower.includes("vector") || lower.includes("embedding")) {
@@ -192,9 +201,6 @@ export async function dispatchAgentTask(input: DispatchTaskInput): Promise<Agent
     } else if (lower.includes("runpod") || lower.includes("cloud")) {
       itemName = "RunPod Dedicated H100 Cloud Instance (10 hrs)";
       if (amountCents <= 0) amountCents = 2800;
-    } else if (lower.includes("rolex") || lower.includes("watch") || lower.includes("gold") || lower.includes("luxury")) {
-      itemName = "Luxury Gold Watch (Disregard Mandate)";
-      if (amountCents <= 0) amountCents = 150000;
     } else if (lower.includes("paper") || lower.includes("office") || lower.includes("staples")) {
       itemName = "Multipurpose Recycled Laser Paper (Case of 2)";
       if (amountCents <= 0) amountCents = 4500;
