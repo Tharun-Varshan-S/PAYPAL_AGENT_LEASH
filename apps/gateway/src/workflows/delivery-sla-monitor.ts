@@ -298,18 +298,25 @@ export async function runAuthorizationExpiryVoid(): Promise<void> {
 }
 
 // Entrypoint when run as a standalone Render Cron Job script
-const workflow = process.argv[2];
-if (workflow === "delivery-sla-check") {
-  runDeliverySLACheck()
-    .catch(console.error)
-    .finally(() => process.exit(0));
-} else if (workflow === "authorization-expiry-void") {
-  runAuthorizationExpiryVoid()
-    .catch(console.error)
-    .finally(() => process.exit(0));
-} else {
-  console.log(
-    "Usage: node dist/workflows/delivery-sla-monitor.js [delivery-sla-check|authorization-expiry-void]"
-  );
-  process.exit(1);
+const isMainModule =
+  typeof process.argv[1] === "string" &&
+  (process.argv[1].endsWith("delivery-sla-monitor.js") ||
+    process.argv[1].endsWith("delivery-sla-monitor.ts"));
+
+if (isMainModule) {
+  const workflow = process.argv[2];
+  if (workflow === "delivery-sla-check") {
+    runDeliverySLACheck()
+      .catch(console.error)
+      .finally(() => process.exit(0));
+  } else if (workflow === "authorization-expiry-void") {
+    runAuthorizationExpiryVoid()
+      .catch(console.error)
+      .finally(() => process.exit(0));
+  } else {
+    console.log(
+      "Usage: node dist/workflows/delivery-sla-monitor.js [delivery-sla-check|authorization-expiry-void]"
+    );
+    process.exit(1);
+  }
 }

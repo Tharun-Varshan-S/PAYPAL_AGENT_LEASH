@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 680" width="1100" height="680" font-family="Inter, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="seq-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="seq-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="seq-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="seq-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="seq-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="680" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="550" y="34" text-anchor="middle" font-size="18.5" font-weight="800" fill="#0f172a">Agent Leash — End-to-End Sequence &amp; PayPal 2PC Lifecycle</text>
+  <text x="550" y="54" text-anchor="middle" font-size="12" fill="#475569">Wallet Vaulting → Ed25519 Signed Mandate → Policy Evaluation → Phase 1 Escrow Hold → Delivery Capture / Void</text>
+
+  <!-- Actor Headers -->
+  <rect x="40" y="74" width="140" height="36" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="110" y="97" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">Operator / Cockpit</text>
+
+  <rect x="215" y="74" width="140" height="36" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="285" y="97" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4c1d95">AI Agent / Tasks</text>
+
+  <rect x="390" y="74" width="140" height="36" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="460" y="97" text-anchor="middle" font-size="11.5" font-weight="700" fill="#312e81">Leash Gateway</text>
+
+  <rect x="565" y="74" width="140" height="36" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="635" y="97" text-anchor="middle" font-size="11.5" font-weight="700" fill="#064e3b">Policy Engine</text>
+
+  <rect x="740" y="74" width="140" height="36" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="810" y="97" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">PayPal Sandbox</text>
+
+  <rect x="915" y="74" width="145" height="36" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="987" y="97" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Postgres + Ledger</text>
+
+  <!-- Lifelines -->
+  <line x1="110" y1="110" x2="110" y2="650" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="285" y1="110" x2="285" y2="650" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="460" y1="110" x2="460" y2="650" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="635" y1="110" x2="635" y2="650" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="810" y1="110" x2="810" y2="650" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="987" y1="110" x2="987" y2="650" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+  <!-- Step 1: Vault Onboarding -->
+  <line x1="110" y1="142" x2="804" y2="142" stroke="#2563eb" stroke-width="1.8" marker-end="url(#seq-blue)"/>
+  <text x="457" y="135" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e40af">1. Connect PayPal Wallet: POST /v3/vault/setup-tokens → User Consent → /v3/vault/payment-tokens</text>
+  <line x1="110" y1="168" x2="981" y2="168" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#seq-slate)"/>
+  <text x="545" y="162" text-anchor="middle" font-size="10" fill="#334155">2. Persist users.vault_id + Ed25519 signed mandate + MANDATE_CREATED ledger block</text>
+
+  <!-- Step 3: Agent Purchase Request -->
+  <line x1="285" y1="204" x2="454" y2="204" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#seq-purple)"/>
+  <text x="370" y="197" text-anchor="middle" font-size="10.5" font-weight="600" fill="#5b21b6">3. POST /api/purchase</text>
+
+  <!-- Step 4: Load Mandate -->
+  <line x1="460" y1="230" x2="981" y2="230" stroke="#475569" stroke-width="1.5" marker-end="url(#seq-slate)"/>
+  <text x="720" y="224" text-anchor="middle" font-size="10" fill="#334155">4. Load active mandate &amp; linked agent from PostgreSQL</text>
+
+  <!-- Step 5: Policy Evaluation -->
+  <line x1="460" y1="264" x2="629" y2="264" stroke="#059669" stroke-width="1.8" marker-end="url(#seq-green)"/>
+  <text x="545" y="257" text-anchor="middle" font-size="10.5" font-weight="600" fill="#065f46">5. policyEngine.evaluate()</text>
+
+  <rect x="556" y="276" width="158" height="44" rx="5" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="635" y="295" text-anchor="middle" font-size="9.5" font-weight="700" fill="#064e3b">4-Layer Cascade</text>
+  <text x="635" y="310" text-anchor="middle" font-size="8.6" fill="#065f46">Rules → Dedup → LLM → Screen</text>
+
+  <line x1="635" y1="334" x2="466" y2="334" stroke="#059669" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#seq-green)"/>
+  <text x="550" y="328" text-anchor="middle" font-size="10" font-weight="600" fill="#065f46">6. PolicyDecision (APPROVED / ESCALATED / DENIED)</text>
+
+  <!-- Phase 1: 2PC Authorize -->
+  <rect x="44" y="352" width="1016" height="128" rx="8" fill="#fffbeb" fill-opacity="0.45" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="56" y="370" font-size="10.5" font-weight="800" fill="#92400e">IF APPROVED — TWO-PHASE COMMIT PHASE 1 (ESCROW HOLD)</text>
+
+  <line x1="460" y1="392" x2="804" y2="392" stroke="#d97706" stroke-width="1.8" marker-end="url(#seq-amber)"/>
+  <text x="632" y="385" text-anchor="middle" font-size="10.5" font-weight="600" fill="#92400e">7. authorizePayPalVaultHold() → POST /v2/checkout/orders (intent: AUTHORIZE, vault token)</text>
+
+  <line x1="810" y1="418" x2="466" y2="418" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#seq-amber)"/>
+  <text x="638" y="412" text-anchor="middle" font-size="10" fill="#92400e">8. { orderId, authorizationId, status: "CREATED"/"COMPLETED" } ($0 deducted)</text>
+
+  <line x1="460" y1="446" x2="981" y2="446" stroke="#475569" stroke-width="1.6" marker-end="url(#seq-slate)"/>
+  <text x="720" y="440" text-anchor="middle" font-size="10" fill="#334155">9. reservedCents += amount; insert purchase_requests, payment_records, ledger blocks</text>
+
+  <line x1="460" y1="470" x2="291" y2="470" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#seq-purple)"/>
+  <text x="375" y="464" text-anchor="middle" font-size="10" font-weight="600" fill="#5b21b6">10. HTTP 200 APPROVED_HOLD</text>
+
+  <!-- Phase 2: Delivery Capture or Void -->
+  <rect x="44" y="494" width="1016" height="142" rx="8" fill="#ecfdf5" fill-opacity="0.45" stroke="#10b981" stroke-width="1.2"/>
+  <text x="56" y="512" font-size="10.5" font-weight="800" fill="#065f46">TWO-PHASE COMMIT PHASE 2 (SETTLEMENT ON DELIVERY OR VOID ON EXPIRY/REJECTION)</text>
+
+  <line x1="110" y1="536" x2="454" y2="536" stroke="#059669" stroke-width="1.8" marker-end="url(#seq-green)"/>
+  <text x="282" y="529" text-anchor="middle" font-size="10.5" font-weight="600" fill="#065f46">11a. Demo Store /deliver → POST /webhooks/delivery (or Cockpit Drawer direct action)</text>
+
+  <line x1="460" y1="564" x2="804" y2="564" stroke="#059669" stroke-width="1.8" marker-end="url(#seq-green)"/>
+  <text x="632" y="557" text-anchor="middle" font-size="10.5" font-weight="600" fill="#065f46">12a. POST /v2/payments/authorizations/{id}/capture (or /void on 29d expiry / cancel)</text>
+
+  <line x1="460" y1="594" x2="981" y2="594" stroke="#475569" stroke-width="1.6" marker-end="url(#seq-slate)"/>
+  <text x="720" y="588" text-anchor="middle" font-size="10" fill="#334155">13. status=CAPTURED/VOIDED; spent += amt, reserved -= amt; append PAYMENT_CAPTURED/VOIDED block</text>
+
+  <line x1="987" y1="622" x2="116" y2="622" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#seq-blue)"/>
+  <text x="550" y="616" text-anchor="middle" font-size="10" font-weight="600" fill="#1e40af">14. Cockpit Ledger &amp; /api/chain-status verify full SHA-256 chain from GENESIS_HASH</text>
+</svg>
+

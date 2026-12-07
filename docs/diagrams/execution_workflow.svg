@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 680" width="1100" height="680" font-family="Inter, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <filter id="sh" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect width="1100" height="680" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="550" y="34" text-anchor="middle" font-size="18.5" font-weight="800" fill="#0f172a">Agent Leash — 10-Stage End-to-End Execution Pipeline</text>
+  <text x="550" y="54" text-anchor="middle" font-size="12" fill="#475569">From Monorepo Bootstrapping &amp; Task Dispatch through 4-Layer Policy Evaluation, 2PC Escrow &amp; Hash-Chained Audit</text>
+
+  <!-- ROW 1: Stages 1 -> 2 -> 3 -> 4 (Left to Right) -->
+  <!-- Stage 1 -->
+  <g filter="url(#sh)">
+    <rect x="30" y="76" width="235" height="162" rx="9" fill="#ffffff" stroke="#0284c7" stroke-width="1.6"/>
+    <rect x="30" y="76" width="235" height="28" rx="9" fill="#0284c7"/>
+    <text x="147" y="95" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">STAGE 1: Startup &amp; Env Load</text>
+    <text x="42" y="122" font-size="10" font-weight="700" fill="#0f172a">apps/gateway/src/server.ts</text>
+    <text x="42" y="139" font-size="9.5" fill="#334155">• loadEnv() reads root .env</text>
+    <text x="42" y="155" font-size="9.5" fill="#334155">• Mounts 7 Hono sub-routers</text>
+    <text x="42" y="171" font-size="9.5" fill="#334155">• Cockpit lazy Proxy DB init</text>
+    <text x="42" y="187" font-size="9.5" fill="#334155">• Demo Store (:3002) ready</text>
+    <text x="42" y="222" font-size="9.5" font-weight="700" fill="#0369a1">Binds HTTP ports 3000, 3001, 3002</text>
+  </g>
+  <line x1="265" y1="157" x2="294" y2="157" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Stage 2 -->
+  <g filter="url(#sh)">
+    <rect x="298" y="76" width="235" height="162" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+    <rect x="298" y="76" width="235" height="28" rx="9" fill="#2563eb"/>
+    <text x="415" y="95" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">STAGE 2: Intent Formulation</text>
+    <text x="310" y="122" font-size="10" font-weight="700" fill="#0f172a">actions/agent.ts &amp; demo-agent</text>
+    <text x="310" y="139" font-size="9.5" fill="#334155">• Operator types NL task or</text>
+    <text x="310" y="155" font-size="9.5" fill="#334155">  CLI agent matches catalog</text>
+    <text x="310" y="171" font-size="9.5" fill="#334155">• tryLLMDecomposition() or</text>
+    <text x="310" y="187" font-size="9.5" fill="#334155">  heuristic regex extraction</text>
+    <text x="310" y="222" font-size="9.5" font-weight="700" fill="#1d4ed8">POST /api/purchase JSON payload</text>
+  </g>
+  <line x1="533" y1="157" x2="562" y2="157" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Stage 3 -->
+  <g filter="url(#sh)">
+    <rect x="566" y="76" width="235" height="162" rx="9" fill="#ffffff" stroke="#4f46e5" stroke-width="1.6"/>
+    <rect x="566" y="76" width="235" height="28" rx="9" fill="#4f46e5"/>
+    <text x="683" y="95" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">STAGE 3: Mandate Lookup</text>
+    <text x="578" y="122" font-size="10" font-weight="700" fill="#0f172a">routes/purchase.ts (lines 80-139)</text>
+    <text x="578" y="139" font-size="9.5" fill="#334155">• Checks mandateId, itemName,</text>
+    <text x="578" y="155" font-size="9.5" fill="#334155">  amountCents (HTTP 400)</text>
+    <text x="578" y="171" font-size="9.5" fill="#334155">• Loads mandate &amp; agent from DB</text>
+    <text x="578" y="187" font-size="9.5" fill="#334155">• Blocks if status != "active"</text>
+    <text x="578" y="222" font-size="9.5" font-weight="700" fill="#4338ca">Generates UUID idempotencyKey</text>
+  </g>
+  <line x1="801" y1="157" x2="830" y2="157" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Stage 4 -->
+  <g filter="url(#sh)">
+    <rect x="834" y="76" width="236" height="162" rx="9" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+    <rect x="834" y="76" width="236" height="28" rx="9" fill="#059669"/>
+    <text x="952" y="95" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">STAGE 4: Deterministic Rules</text>
+    <text x="846" y="122" font-size="10" font-weight="700" fill="#0f172a">layers/deterministic.ts</text>
+    <text x="846" y="139" font-size="9.5" fill="#334155">• Expiry, active status, cap</text>
+    <text x="846" y="155" font-size="9.5" fill="#334155">• Available = total - spent - res</text>
+    <text x="846" y="171" font-size="9.5" fill="#334155">• Category &amp; merchant allowlists</text>
+    <text x="846" y="187" font-size="9.5" fill="#334155">• Velocity, 10m dup, structuring</text>
+    <text x="846" y="222" font-size="9.5" font-weight="700" fill="#047857">Any failure → Immediate DENIED</text>
+  </g>
+
+  <!-- Connector Row 1 -> Row 2 -->
+  <path d="M 952 238 L 952 268 L 952 276" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- ROW 2: Stages 8 <- 7 <- 6 <- 5 (Right to Left, snake layout) -->
+  <!-- Stage 5 (Rightmost) -->
+  <g filter="url(#sh)">
+    <rect x="834" y="280" width="236" height="162" rx="9" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
+    <rect x="834" y="280" width="236" height="28" rx="9" fill="#7c3aed"/>
+    <text x="952" y="299" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">STAGE 5: Semantic Dedup</text>
+    <text x="846" y="326" font-size="10" font-weight="700" fill="#0f172a">elastic-dedup.ts / semantic-dedup</text>
+    <text x="846" y="343" font-size="9.5" fill="#334155">• Elastic ELSER + BM25 hybrid</text>
+    <text x="846" y="359" font-size="9.5" fill="#334155">• Fallback: OpenAI 512d + pgvector</text>
+    <text x="846" y="375" font-size="9.5" fill="#334155">• 30-day rolling similarity &gt; 0.85</text>
+    <text x="846" y="391" font-size="9.5" fill="#334155">• Cluster budget cap evaluation</text>
+    <text x="846" y="426" font-size="9.5" font-weight="700" fill="#6d28d9">Match → ESCALATED (Human SLA)</text>
+  </g>
+  <line x1="834" y1="361" x2="805" y2="361" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Stage 6 -->
+  <g filter="url(#sh)">
+    <rect x="566" y="280" width="235" height="162" rx="9" fill="#ffffff" stroke="#0d9488" stroke-width="1.6"/>
+    <rect x="566" y="280" width="235" height="28" rx="9" fill="#0d9488"/>
+    <text x="683" y="299" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">STAGE 6: LLM &amp; Injection</text>
+    <text x="578" y="326" font-size="10" font-weight="700" fill="#0f172a">llm-judge.ts + injection-screen.ts</text>
+    <text x="578" y="343" font-size="9.5" fill="#334155">• Fast-path keyword check</text>
+    <text x="578" y="359" font-size="9.5" fill="#334155">• GPT-4o / Ollama JSON judge</text>
+    <text x="578" y="375" font-size="9.5" fill="#334155">• 12 regex injection patterns</text>
+    <text x="578" y="391" font-size="9.5" fill="#334155">• Tighten-only rank check</text>
+    <text x="578" y="426" font-size="9.5" font-weight="700" fill="#0f766e">Emits APPROVED / ESCALATED / DENIED</text>
+  </g>
+  <line x1="566" y1="361" x2="537" y2="361" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Stage 7 -->
+  <g filter="url(#sh)">
+    <rect x="298" y="280" width="235" height="162" rx="9" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+    <rect x="298" y="280" width="235" height="28" rx="9" fill="#d97706"/>
+    <text x="415" y="299" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">STAGE 7: PayPal 2PC Hold</text>
+    <text x="310" y="326" font-size="10" font-weight="700" fill="#0f172a">payment-orchestrator/src/index.ts</text>
+    <text x="310" y="343" font-size="9.5" fill="#334155">• Fetches owner.vaultId from DB</text>
+    <text x="310" y="359" font-size="9.5" fill="#334155">• OAuth2 → POST /v2/checkout/orders</text>
+    <text x="310" y="375" font-size="9.5" fill="#334155">• intent: "AUTHORIZE" (Escrow)</text>
+    <text x="310" y="391" font-size="9.5" fill="#334155">• Updates mandate.reservedCents</text>
+    <text x="310" y="426" font-size="9.5" font-weight="700" fill="#b45309">Zero funds deducted from buyer</text>
+  </g>
+  <line x1="298" y1="361" x2="269" y2="361" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Stage 8 (Leftmost) -->
+  <g filter="url(#sh)">
+    <rect x="30" y="280" width="235" height="162" rx="9" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+    <rect x="30" y="280" width="235" height="28" rx="9" fill="#1e293b"/>
+    <text x="147" y="299" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">STAGE 8: Hash-Chain Ledger</text>
+    <text x="42" y="326" font-size="10" font-weight="700" fill="#0f172a">purchase.ts &amp; actions/ledger.ts</text>
+    <text x="42" y="343" font-size="9.5" fill="#334155">• Inserts purchase_requests &amp;</text>
+    <text x="42" y="359" font-size="9.5" fill="#334155">  payment_records / escalations</text>
+    <text x="42" y="375" font-size="9.5" fill="#334155">• Reads latest sequence &amp; hash</text>
+    <text x="42" y="391" font-size="9.5" fill="#334155">• SHA-256(prev || canonical)</text>
+    <text x="42" y="426" font-size="9.5" font-weight="700" fill="#0f172a">Appends tamper-evident block</text>
+  </g>
+
+  <!-- Connector Row 2 -> Row 3 -->
+  <path d="M 147 442 L 147 478" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- ROW 3: Stages 9 -> 10 (Bottom wide cards) -->
+  <!-- Stage 9 -->
+  <g filter="url(#sh)">
+    <rect x="30" y="482" width="503" height="170" rx="9" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+    <rect x="30" y="482" width="503" height="28" rx="9" fill="#065f46"/>
+    <text x="281" y="501" text-anchor="middle" font-size="11.2" font-weight="700" fill="#ffffff">STAGE 9: Delivery Verification &amp; 2PC Settlement (Capture or Void)</text>
+    <text x="44" y="528" font-size="9.2" font-weight="700" fill="#0f172a">routes/webhooks.ts, actions/holds.ts &amp; workflows/delivery-sla-monitor.ts</text>
+    <text x="44" y="547" font-size="8.8" fill="#334155">• Path A (Capture): Demo Store /deliver → POST /webhooks/delivery or Active Holds</text>
+    <text x="44" y="564" font-size="8.8" fill="#334155">  → capturePayPalHold() → CAPTURED, spent += amt, reserved -= amt (ledger sealed)</text>
+    <text x="44" y="584" font-size="8.8" fill="#334155">• Path B (Void): Operator Void, PAYMENT.AUTHORIZATION.VOIDED webhook, or</text>
+    <text x="44" y="601" font-size="8.8" fill="#334155">  Render 29d expiry cron → voidPayPalHold() → status=VOIDED, reserved -= amt ($0 fees)</text>
+    <text x="44" y="636" font-size="8.8" font-weight="700" fill="#065f46">Completes 2PC: funds move ONLY on delivery or release cleanly on timeout</text>
+  </g>
+  <line x1="533" y1="567" x2="562" y2="567" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Stage 10 -->
+  <g filter="url(#sh)">
+    <rect x="566" y="482" width="504" height="170" rx="9" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+    <rect x="566" y="482" width="504" height="28" rx="9" fill="#1e3a8a"/>
+    <text x="818" y="501" text-anchor="middle" font-size="11.2" font-weight="700" fill="#ffffff">STAGE 10: Response Delivery, Cockpit Telemetry &amp; Chain Verification</text>
+    <text x="580" y="528" font-size="9.2" font-weight="700" fill="#0f172a">Gateway JSON Responses · Cockpit SSR Pages · /api/chain-status</text>
+    <text x="580" y="547" font-size="8.8" fill="#334155">• Agent receives HTTP 200 (hold IDs), HTTP 202 (ESCALATED), or HTTP 403 (DENIED)</text>
+    <text x="580" y="564" font-size="8.8" fill="#334155">• Cockpit revalidates /, /tasks, /mandates, /escalations, /ledger, /analytics</text>
+    <text x="580" y="584" font-size="8.8" fill="#334155">• AG Grid shows immutable blocks; verifyChain() checks SHA-256 chain from Genesis</text>
+    <text x="580" y="601" font-size="8.8" fill="#334155">• NotificationBell polls for active 2PC holds &amp; pending human escalations</text>
+    <text x="580" y="636" font-size="8.8" font-weight="700" fill="#1e40af">Full operator observability with verifiable cryptographic audit trail</text>
+  </g>
+</svg>
+
