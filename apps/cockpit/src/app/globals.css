@@ -1,0 +1,447 @@
+/* ─── Neo-Brutalist Design Tokens ────────────────────────────────────────── */
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap");
+
+:root {
+  /* Neo-Brutalism Canvas & Surfaces */
+  --color-canvas: #f4f6f0;         /* crisp clean neo-brutalist warm tint */
+  --color-surface: #ffffff;        /* card surface */
+  --color-surface-subtle: #f8faf5; /* subtle light grey-green */
+  --color-surface-dark: #121212;   /* bold black header / accents */
+  
+  /* Ink & Borders */
+  --color-ink-primary: #121212;
+  --color-ink-secondary: #4b5563;
+  --color-ink-muted: #6b7280;
+  --color-border: #121212;
+
+  /* Neo-Brutalist Pop Accents */
+  --neo-yellow: #facc15;
+  --neo-orange: #ff6b4a;
+  --neo-purple: #6366f1;
+  --neo-purple-dark: #4338ca;
+  --neo-green: #34d399;
+  --neo-green-light: #bbf7d0;
+  --neo-pink: #f472b6;
+  --neo-blue: #38bdf8;
+  --neo-cream: #fef08a;
+
+  /* Status Colors */
+  --color-approved: #059669;
+  --color-escalated: #d97706;
+  --color-denied: #dc2626;
+  --color-authorized: #2563eb;
+  --color-captured: #7c3aed;
+
+  /* Neo-Brutalist Borders & Shadows */
+  --border-thick: 2.5px solid #121212;
+  --border-medium: 2px solid #121212;
+  --border-thin: 1.5px solid #121212;
+  --shadow-sm: 2px 2px 0px #121212;
+  --shadow-base: 4px 4px 0px #121212;
+  --shadow-lg: 6px 6px 0px #121212;
+  --shadow-xl: 8px 8px 0px #121212;
+  --shadow-hover: 1px 1px 0px #121212;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 9999px;
+
+  /* Typography */
+  --font-main: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* ─── Reset & Base ────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 15px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--color-canvas);
+  color: var(--color-ink-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Scrollbars ─────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border: 1.5px solid #121212;
+  border-radius: var(--radius-pill);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ─── Neo-Brutalist Cards ────────────────────────────────────────────────── */
+.card {
+  background: var(--color-surface);
+  border: var(--border-thick);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-base);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-elevated {
+  background: var(--color-surface);
+  border: var(--border-thick);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-base);
+}
+
+/* ─── Stat Cards ─────────────────────────────────────────────────────────── */
+.stat-card {
+  background: var(--color-surface);
+  border: var(--border-thick);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-base);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.stat-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ─── Neo-Brutalist Badges & Pills ───────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1.5px solid #121212;
+  box-shadow: var(--shadow-sm);
+}
+
+.badge-approved {
+  background: var(--neo-green-light);
+  color: #064e3b;
+}
+
+.badge-escalated {
+  background: #fef08a;
+  color: #854d0e;
+}
+
+.badge-denied {
+  background: #fecaca;
+  color: #991b1b;
+}
+
+.badge-authorized {
+  background: #bae6fd;
+  color: #075985;
+}
+
+.badge-captured {
+  background: #e9d5ff;
+  color: #581c87;
+}
+
+.badge-pending {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+/* ─── Neo-Brutalist Buttons ──────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  border: var(--border-thick);
+  box-shadow: var(--shadow-base);
+  transition: all 0.1s ease;
+  outline: none;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px #121212;
+}
+
+.btn-primary {
+  background: var(--neo-purple);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--neo-purple-dark);
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: #121212;
+}
+
+.btn-secondary:hover {
+  background: #f8fafc;
+}
+
+.btn-danger {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.btn-danger:hover {
+  background: #fca5a5;
+}
+
+.btn-sm {
+  padding: 6px 14px;
+  font-size: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-sm:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #121212;
+}
+
+/* ─── Inputs & Form elements ─────────────────────────────────────────────── */
+.input {
+  width: 100%;
+  background: #ffffff;
+  border: var(--border-medium);
+  border-radius: var(--radius-pill);
+  color: var(--color-ink-primary);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 10px 18px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.15s ease;
+  outline: none;
+}
+
+.input:focus {
+  border-color: #121212;
+  box-shadow: var(--shadow-base);
+  background: #ffffff;
+}
+
+.input::placeholder {
+  color: #9ca3af;
+}
+
+.label {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--color-ink-primary);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+/* ─── Live indicator ─────────────────────────────────────────────────────── */
+.live-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #10b981;
+  border: 1.5px solid #121212;
+  display: inline-block;
+}
+
+/* ─── Kill Switch ────────────────────────────────────────────────────────── */
+.kill-switch-btn {
+  background: #ef4444;
+  border: var(--border-thick);
+  border-radius: var(--radius-pill);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 10px 24px;
+  cursor: pointer;
+  box-shadow: var(--shadow-base);
+  transition: all 0.1s ease;
+}
+
+.kill-switch-btn:hover {
+  background: #dc2626;
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* ─── Layout & Utility Classes ───────────────────────────────────────────── */
+.neo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: #ffffff;
+  border: var(--border-medium);
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+
+.neo-tag {
+  display: inline-block;
+  padding: 2px 10px;
+  background: var(--neo-yellow);
+  border: 1.5px solid #121212;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  box-shadow: 1.5px 1.5px 0px #121212;
+}
+
+/* ─── AG Grid Neo-Brutalist Theme ────────────────────────────────────────── */
+.ag-theme-alpine {
+  --ag-background-color: #ffffff;
+  --ag-foreground-color: #121212;
+  --ag-border-color: #121212;
+  --ag-header-background-color: #f1f5f9;
+  --ag-header-foreground-color: #121212;
+  --ag-row-hover-color: #f8fafc;
+  --ag-selected-row-background-color: #ede9fe;
+  --ag-font-family: var(--font-main);
+  --ag-font-size: 13px;
+  --ag-borders: solid 1.5px;
+  border: var(--border-thick) !important;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-base);
+  overflow: hidden;
+}
+
+/* ─── Animations ─────────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(100%); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (max-width: 768px) {
+  .cockpit-sidebar {
+    display: none !important;
+  }
+
+  .mobile-menu-btn {
+    display: flex !important;
+  }
+
+  .topbar-search-container {
+    max-width: 180px !important;
+  }
+
+  .main-content-scroll {
+    padding: 16px !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .mobile-menu-btn {
+    display: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .profile-drawer-container {
+    max-width: 100% !important;
+    border-left: none !important;
+    border-top: var(--border-thick) !important;
+    box-shadow: 0px -6px 0px #121212 !important;
+    animation: fadeIn 0.2s ease !important;
+  }
+
+  .topbar-search-container {
+    display: none !important;
+  }
+
+  .operator-btn-name {
+    display: none !important;
+  }
+}
+
+/* ─── AG-Charts Tooltips (High-Contrast Neobrutalist) ─────────────── */
+.ag-chart-tooltip,
+body .ag-chart-tooltip,
+div.ag-chart-tooltip {
+  background-color: #ffffff !important;
+  color: #121212 !important;
+  border: 2px solid #121212 !important;
+  border-radius: 8px !important;
+  box-shadow: 3px 3px 0px #121212 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+.ag-chart-tooltip-title,
+body .ag-chart-tooltip-title,
+div.ag-chart-tooltip-title {
+  color: #121212 !important; /* CRITICAL: Force Escrow & Capture title text to be deep dark */
+  font-weight: 900 !important;
+  font-size: 11.5px !important;
+  padding: 7px 12px !important;
+  border-bottom: 2px solid #121212 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.ag-chart-tooltip-content,
+body .ag-chart-tooltip-content,
+div.ag-chart-tooltip-content {
+  background-color: #ffffff !important;
+  color: #121212 !important;
+  padding: 8px 12px !important;
+  font-weight: 800 !important;
+  font-size: 13px !important;
+}
+
+
